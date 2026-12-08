@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOK WORLD — Premium Onlayn Kitob Do'koni</title>
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --bg-offwhite: #f8f7f4;
+      --bg-cream: #f2efe9;
+      --black-primary: #0d0d0f;
+      --black-secondary: #16161a;
+      --black-card: #1d1d22;
+      --gold-primary: #c9a227;
+      --gold-light: #e5c158;
+      --gold-dark: #9e7b12;
+      --gold-soft: rgba(201, 162, 39, 0.14);
+      --text-dark: #141416;
+      --text-muted: #5c5c66;
+      --text-light: #f5f5f7;
+      --border-light: #e6e4de;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --danger: #d9383a;
+      --success: #1b8a5a;
+      --shadow-sm: 0 4px 14px rgba(13, 13, 15, 0.06);
+      --shadow-md: 0 12px 30px rgba(13, 13, 15, 0.1);
+      --shadow-lg: 0 24px 50px rgba(13, 13, 15, 0.18);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --transition: all 0.28s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo-text {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .gold-text {
+      color: var(--gold-primary);
+    }
+
+    .top-bar {
+      background: var(--black-primary);
+      color: #d4d4dc;
+      font-size: 0.84rem;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-bar-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--black-primary);
+      color: var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border: 1px solid var(--gold-primary);
+    }
+
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--black-primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      padding: 6px 0;
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold-dark);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-primary);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-offwhite);
+      color: var(--black-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: var(--transition);
+      border: 1px solid var(--border-light);
+    }
+
+    .icon-btn:hover {
+      background: var(--black-primary);
+      color: var(--gold-primary);
+      transform: translateY(-2px);
+    }
+
+    .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gold-primary);
+      color: var(--black-primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      padding: 9px;
+      border-radius: 8px;
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--black-primary);
+    }
+
+    .quick-search-bar {
+      max-height: 0;
+      overflow: hidden;
+      background: var(--black-secondary);
+      transition: max-height 0.3s ease;
+    }
+
+    .quick-search-bar.open {
+      max-height: 76px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .quick-search-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 62px;
+      color: #fff;
+    }
+
+    .quick-search-inner input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .close-search-btn {
+      color: #bbb;
+      font-size: 1.2rem;
+      padding: 4px 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(201, 162, 39, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(201, 162, 39, 0.42);
+    }
+
+    .btn-outline-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--gold-primary);
+      background: var(--gold-primary);
+      color: var(--black-primary);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 80% 20%, #2b2415 0%, #111115 55%, #09090b 100%);
+      color: var(--text-light);
+      padding: 82px 0 92px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(201, 162, 39, 0.16);
+      border: 1px solid rgba(201, 162, 39, 0.38);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .gold-gradient-text {
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: #c8c8d2;
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      color: var(--gold-light);
+    }
+
+    .stat-item span {
+      font-size: 0.84rem;
+      color: #a6a6b4;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-showcase {
+      position: relative;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card {
+      position: absolute;
+      width: 205px;
+      height: 290px;
+      border-radius: 6px 16px 16px 6px;
+      display: flex;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      transition: transform 0.35s ease;
+      overflow: hidden;
+      border: 1px solid rgba(201, 162, 39, 0.38);
+    }
+
+    .hc-spine {
+      width: 16px;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hc-body {
+      flex: 1;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hc-tag {
+      align-self: flex-start;
+      font-size: 0.68rem;
+      letter-spacing: 1.2px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(201, 162, 39, 0.22);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .hc-body h3 {
+      font-size: 1.5rem;
+      color: #fff;
+    }
+
+    .hc-body p {
+      font-size: 0.86rem;
+      color: #d4d4dc;
+    }
+
+    .hc-stars {
+      color: var(--gold-light);
+      letter-spacing: 2px;
+    }
+
+    .hero-card-1 {
+      background: linear-gradient(145deg, #2b1d12, #120d09);
+      transform: translate(-108px, 18px) rotate(-9deg);
+      z-index: 1;
+    }
+
+    .hero-card-2 {
+      background: linear-gradient(145deg, #1a2436, #0d121c);
+      transform: translate(0, -14px) scale(1.05);
+      z-index: 3;
+    }
+
+    .hero-card-3 {
+      background: linear-gradient(145deg, #1d2b24, #0d1511);
+      transform: translate(112px, 22px) rotate(9deg);
+      z-index: 2;
+    }
+
+    .hero-showcase:hover .hero-card-1 {
+      transform: translate(-128px, 10px) rotate(-12deg);
+    }
+
+    .hero-showcase:hover .hero-card-2 {
+      transform: translate(0, -24px) scale(1.08);
+    }
+
+    .hero-showcase:hover .hero-card-3 {
+      transform: translate(128px, 14px) rotate(12deg);
+    }
+
+    .features-strip {
+      background: var(--bg-offwhite);
+      border-bottom: 1px solid var(--border-light);
+      padding: 32px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .feature-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--black-primary);
+      color: var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .feature-box h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .feature-box p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .section {
+      padding: 78px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .section-header.light .section-tag {
+      color: var(--gold-light);
+      background: rgba(201, 162, 39, 0.18);
+    }
+
+    .section-header.light .section-title {
+      color: #fff;
+    }
+
+    .section-header.light .section-desc {
+      color: #b4b4c0;
+    }
+
+    .categories-section {
+      background: var(--bg-offwhite);
+    }
+
+    .category-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-card:hover, .category-card.active {
+      background: var(--black-primary);
+      color: #fff;
+      border-color: var(--gold-primary);
+      transform: translateY(-4px);
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .category-card:hover .cat-icon, .category-card.active .cat-icon {
+      background: var(--gold-primary);
+      color: var(--black-primary);
+    }
+
+    .category-card h3 {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .category-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .category-card:hover span, .category-card.active span {
+      color: var(--gold-light);
+    }
+
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-offwhite);
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 46px;
+      padding: 0 38px 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: #fff;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .clear-input-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1rem;
+      padding: 4px 8px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .select-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      height: 46px;
+    }
+
+    .select-wrapper label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .select-wrapper select {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .cat-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: var(--bg-offwhite);
+      color: var(--text-dark);
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--black-primary);
+      color: var(--gold-light);
+      border-color: var(--black-primary);
+    }
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .reset-filters-btn {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .book-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(201, 162, 39, 0.55);
+    }
+
+    .book-cover-wrapper {
+      position: relative;
+      padding: 20px 20px 12px;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, #ffffff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .book-cover-art {
+      width: 162px;
+      height: 230px;
+      border-radius: 4px 12px 12px 4px;
+      box-shadow: -6px 10px 20px rgba(13, 13, 15, 0.22);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .tag-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: var(--black-primary);
+      color: var(--gold-light);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      z-index: 2;
+    }
+
+    .wishlist-card-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--text-dark);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      z-index: 2;
+    }
+
+    .wishlist-card-btn.active {
+      color: var(--danger);
+    }
+
+    .book-info {
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .book-category-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .book-title {
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    .book-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .book-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .stars {
+      color: var(--gold-primary);
+    }
+
+    .rating-num {
+      font-weight: 700;
+    }
+
+    .reviews-count {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .book-price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .current-price {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--black-primary);
+    }
+
+    .old-price {
+      font-size: 0.84rem;
+      color: #8f8f99;
+      text-decoration: line-through;
+    }
+
+    .book-card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .add-cart-btn {
+      background: var(--black-primary);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .add-cart-btn:hover {
+      background: var(--gold-primary);
+      color: var(--black-primary);
+    }
+
+    .detail-btn {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-offwhite);
+      color: var(--text-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .dark-showcase-section {
+      background: linear-gradient(180deg, var(--black-primary) 0%, var(--black-secondary) 100%);
+    }
+
+    .dark-showcase-section .book-card {
+      background: var(--black-card);
+      border-color: var(--border-dark);
+    }
+
+    .dark-showcase-section .book-cover-wrapper {
+      background: linear-gradient(180deg, #27272e 0%, var(--black-card) 100%);
+    }
+
+    .dark-showcase-section .book-title,
+    .dark-showcase-section .current-price,
+    .dark-showcase-section .rating-num {
+      color: #fff;
+    }
+
+    .dark-showcase-section .book-author,
+    .dark-showcase-section .reviews-count {
+      color: #a4a4b2;
+    }
+
+    .dark-showcase-section .add-cart-btn {
+      background: var(--gold-primary);
+      color: var(--black-primary);
+    }
+
+    .dark-showcase-section .detail-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-dark);
+      color: #fff;
+    }
+
+    .about-section {
+      background: var(--bg-offwhite);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .info-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .info-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h4 {
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .payment-badges span {
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: var(--black-primary);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .testimonials-box h3 {
+      font-size: 1.9rem;
+      margin-bottom: 18px;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .t-stars {
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    .testimonial-card p {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .t-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--black-primary);
+      color: var(--gold-primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .t-author strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .t-author span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .newsletter-section {
+      padding: 64px 0;
+      background: #fff;
+    }
+
+    .newsletter-box {
+      background: linear-gradient(135deg, #16161a 0%, #0d0d0f 100%);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      color: #fff;
+    }
+
+    .newsletter-text {
+      max-width: 560px;
+    }
+
+    .newsletter-text .section-tag {
+      color: var(--gold-light);
+      background: rgba(201, 162, 39, 0.16);
+    }
+
+    .newsletter-text h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .newsletter-text p {
+      color: #b4b4c0;
+      font-size: 0.94rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      outline: none;
+    }
+
+    .footer {
+      background: var(--black-primary);
+      color: #c6c6d0;
+      padding-top: 70px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 0.9fr 1.1fr;
+      gap: 36px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-logo .logo-text {
+      color: #fff;
+    }
+
+    .footer-about {
+      margin: 16px 0 18px;
+      font-size: 0.9rem;
+      color: #9e9eaa;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-links a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--black-secondary);
+      border: 1px solid var(--border-dark);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .social-links a:hover {
+      background: var(--gold-primary);
+      color: var(--black-primary);
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-links li, .footer-contact li {
+      list-style: none;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a:hover, .footer-contact a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      padding: 20px 0;
+      font-size: 0.84rem;
+      color: #888894;
+    }
+
+    .footer-bottom-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.78);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-offwhite);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .detail-top-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+    }
+
+    .detail-cover-box {
+      background: var(--bg-cream);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      justify-content: center;
+    }
+
+    .detail-cover-box .book-cover-art {
+      width: 200px;
+      height: 285px;
+      cursor: default;
+    }
+
+    .detail-meta-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--bg-offwhite);
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      margin: 14px 0;
+      font-size: 0.88rem;
+    }
+
+    .detail-description {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .author-bio-box {
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold-primary);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .related-books-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .related-books-section h4 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .related-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .related-item-cover {
+      width: 46px;
+      height: 66px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .related-item h5 {
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+
+    .related-item span {
+      font-size: 0.78rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .checkout-dialog {
+      max-width: 500px;
+    }
+
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      font-size: 0.94rem;
+    }
+
+    .checkout-total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px;
+      background: var(--bg-offwhite);
+      border-radius: var(--radius-sm);
+    }
+
+    .checkout-total-box strong {
+      color: var(--gold-dark);
+      font-size: 1.15rem;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.6);
+      z-index: 1900;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -430px;
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      background: #fff;
+      z-index: 1950;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.2);
+      transition: right 0.3s ease;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 18px 22px;
+      background: var(--black-primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-header h3 {
+      font-family: inherit;
+      font-size: 1.05rem;
+    }
+
+    .drawer-close-btn {
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .drawer-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .drawer-item-cover {
+      width: 56px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .drawer-item-info {
+      flex: 1;
+    }
+
+    .drawer-item-info h4 {
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .drawer-item-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .drawer-item-price {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold-dark);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      font-weight: 700;
+    }
+
+    .remove-item-btn {
+      color: var(--danger);
+      font-size: 0.9rem;
+      font-weight: 700;
+      align-self: flex-start;
+      padding: 4px;
+    }
+
+    .drawer-footer {
+      padding: 18px 22px;
+      background: var(--bg-offwhite);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .cart-summary-row.total {
+      font-size: 1.1rem;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      margin-bottom: 14px;
+    }
+
+    .drawer-empty {
+      text-align: center;
+      padding: 50px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 54px 20px;
+      background: var(--bg-offwhite);
+      border-radius: var(--radius-md);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--black-primary);
+      color: #fff;
+      border-left: 4px solid var(--gold-primary);
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1120px) {
+      .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-menu {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 14px;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-lg);
+        display: none;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-showcase {
+        height: 340px;
+      }
+
+      .features-grid, .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .category-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .newsletter-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .newsletter-form {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .detail-top-grid, .related-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .top-bar-links {
+        display: none;
+      }
+
+      .books-grid, .features-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>250 000 so'mdan yuqori xaridlarga O'zbekiston bo'ylab bepul yetkazib berish!</span>
+      <div class="top-bar-links">
+        <span>+998 (71) 200-00-00</span>
+        <span>09:00 - 22:00</span>
+      </div>
+    </div>
+  </div>
+
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">BW</span>
+        <span class="logo-text">BOOK <span class="gold-text">WORLD</span></span>
+      </a>
+
+      <nav id="navMenu" class="nav-menu">
+        <a href="#home" class="nav-link active">Bosh sahifa</a>
+        <a href="#catalog" class="nav-link">Kitoblar</a>
+        <a href="#categories-section" class="nav-link">Kategoriyalar</a>
+        <a href="#bestsellers" class="nav-link">Bestsellerlar</a>
+        <a href="#discounts" class="nav-link">Chegirmalar</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#contact" class="nav-link">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="navSearchBtn" class="icon-btn" title="Qidiruv">Q</button>
+        <button id="wishlistToggleBtn" class="icon-btn" title="Sevimlilar">
+          ♥ <span id="wishlistBadge" class="badge">0</span>
+        </button>
+        <button id="cartToggleBtn" class="icon-btn" title="Savatcha">
+          S <span id="cartBadge" class="badge">0</span>
+        </button>
+        <button id="hamburgerBtn" class="hamburger-btn" aria-label="Menyu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="quickSearchBar" class="quick-search-bar">
+      <div class="container quick-search-inner">
+        <span>Qidiruv:</span>
+        <input type="text" id="quickSearchInput" placeholder="Kitob nomi yoki muallif ismini kiriting..." />
+        <button id="closeQuickSearch" class="close-search-btn">X</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">O'zbekistondagi N1 Premium Kitoblar Olami</div>
+        <h1 class="hero-title">Bilim sari eng yaxshi yo'l — <span class="gold-gradient-text">kitoblar!</span></h1>
+        <p class="hero-subtitle">
+          Jahon va o'zbek adabiyotining eng sara durdonalari, biznes, dasturlash, psixologiya va ilmiy asarlar to'plami. Mutolaa madaniyatini yangi bosqichga olib chiqing.
+        </p>
+        <div class="hero-buttons">
+          <a href="#catalog" class="btn btn-gold">Kitoblarni ko'rish →</a>
+          <a href="#bestsellers" class="btn btn-outline-light">Bestsellerlarni ko'rish</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>50+</strong><span>Eksklyuziv nashrlar</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><strong>10</strong><span>Asosiy yo'nalish</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat-item"><strong>15 000+</strong><span>Mamnun kitobxonlar</span></div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="hero-card hero-card-1">
+          <div class="hc-spine"></div>
+          <div class="hc-body">
+            <span class="hc-tag">BESTSELLER</span>
+            <h3>O'tkan kunlar</h3>
+            <p>Abdulla Qodiriy</p>
+            <div class="hc-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="hero-card hero-card-2">
+          <div class="hc-spine"></div>
+          <div class="hc-body">
+            <span class="hc-tag">BIZNES</span>
+            <h3>Atom odatlar</h3>
+            <p>Jeyms Klir</p>
+            <div class="hc-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="hero-card hero-card-3">
+          <div class="hc-spine"></div>
+          <div class="hc-body">
+            <span class="hc-tag">IT & KOD</span>
+            <h3>Clean Code</h3>
+            <p>Robert C. Martin</p>
+            <div class="hc-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-strip">
+    <div class="container features-grid">
+      <div class="feature-box">
+        <div class="feature-icon">24h</div>
+        <div><h4>Tezkor yetkazib berish</h4><p>Toshkent bo'ylab 24 soat, viloyatlarga 2-3 kunda</p></div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">100%</div>
+        <div><h4>Original nashrlar</h4><p>Rasmiy nashriyotlardan sifatli qog'oz va muqova</p></div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">PAY</div>
+        <div><h4>Qulay to'lov turlari</h4><p>Payme, Click, Uzum, karta va naqd pul</p></div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">24/7</div>
+        <div><h4>Kitobxonlar xizmati</h4><p>Kitob tanlashda mutaxassis maslahati</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories-section" class="section categories-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">YO'NALISHLAR</span>
+        <h2 class="section-title">Kitob Kategoriyalari</h2>
+        <p class="section-desc">O'zingizni qiziqtirgan sohani tanlang va eng yaxshi asarlarni kashf eting</p>
+      </div>
+      <div id="categoryCardsGrid" class="category-cards-grid"></div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">TO'LIQ KATALOG</span>
+        <h2 class="section-title">Barcha Kitoblar (50 ta nashr)</h2>
+        <p class="section-desc">Kitob nomi, muallif, kategoriya yoki narx bo'yicha qulay qidiring va saralang</p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="search-box">
+          <input type="text" id="catalogSearchInput" placeholder="Kitob nomi yoki muallif bo'yicha qidirish..." />
+          <button id="clearCatalogSearch" class="clear-input-btn hidden">X</button>
+        </div>
+
+        <div class="filter-group">
+          <div class="select-wrapper">
+            <label for="categoryFilter">Kategoriya:</label>
+            <select id="categoryFilter">
+              <option value="all">Barcha kategoriyalar (50)</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <label for="sortSelect">Saralash:</label>
+            <select id="sortSelect">
+              <option value="default">Standart tartib</option>
+              <option value="popular">Eng mashhur kitoblar</option>
+              <option value="price-asc">Eng arzon kitoblar</option>
+              <option value="price-desc">Eng qimmat kitoblar</option>
+              <option value="rating-desc">Eng yuqori reytingli kitoblar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="categoryPills" class="category-pills"></div>
+
+      <div class="results-bar">
+        <span id="resultsCount">Jami 50 ta kitob ko'rsatilmoqda</span>
+        <button id="resetFiltersBtn" class="reset-filters-btn hidden">Filtrlarni tozalash</button>
+      </div>
+
+      <div id="booksGrid" class="books-grid"></div>
+
+      <div id="emptyCatalogState" class="empty-state hidden">
+        <h3>Hech qanday kitob topilmadi</h3>
+        <p style="margin: 10px 0 18px; color: var(--text-muted);">Qidiruv so'zini o'zgartirib ko'ring yoki filtrlarni tozalang.</p>
+        <button id="emptyResetBtn" class="btn btn-gold">Barcha kitoblarni ko'rsatish</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="bestsellers" class="section dark-showcase-section">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">XIT SOTUVLAR</span>
+        <h2 class="section-title">Bestsellerlar va Eng Ko'p Sotilgan Kitoblar</h2>
+        <p class="section-desc">Kitobxonlarimiz tomonidan eng ko'p xarid qilingan va yuqori baholangan asarlar</p>
+      </div>
+      <div id="bestsellersGrid" class="books-grid"></div>
+    </div>
+  </section>
+
+  <section id="discounts" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">MAXSUS TAKLIFLAR</span>
+        <h2 class="section-title">Chegirmadagi Kitoblar</h2>
+        <p class="section-desc">Sevimli kitoblaringizni chegirma bilan xarid qiling</p>
+      </div>
+      <div id="discountsGrid" class="books-grid"></div>
+
+      <div class="section-header" style="margin-top: 76px;">
+        <span class="section-tag">YANGI NASHRLAR</span>
+        <h2 class="section-title">Yangi Kelgan Kitoblar</h2>
+        <p class="section-desc">Do'konimiz javonlariga endigina qo'shilgan sara asarlar</p>
+      </div>
+      <div id="newArrivalsGrid" class="books-grid"></div>
+    </div>
+  </section>
+
+  <section id="about" class="section about-section">
+    <div class="container about-grid">
+      <div class="about-content">
+        <span class="section-tag">BOOK WORLD HAQIDA</span>
+        <h2 class="section-title">Mutolaa san'atini qadrlaydiganlar maskani</h2>
+        <p>
+          <strong>BOOK WORLD</strong> — bu bilim, tafakkur va ilhom izlovchilar uchun yaratilgan zamonaviy onlayn kitob do'koni. Jahon va o'zbek adabiyotining eng sara kitoblari bir joyda jamlangan.
+        </p>
+
+        <div class="info-cards-stack">
+          <div class="info-card">
+            <h4>Yetkazib berish shartlari</h4>
+            <p>Toshkent shahri bo'ylab kuryer orqali 24 soat ichida (20 000 so'm). Viloyatlarga pochta orqali 2-3 ish kunida (30 000 so'm). 250 000 so'mdan oshgan buyurtmalar <strong>BEPUL</strong> yetkaziladi.</p>
+          </div>
+          <div class="info-card">
+            <h4>To'lov usullari</h4>
+            <p>Buyurtma uchun to'lovni onlayn yoki qabul qilganda naqd pul ko'rinishida amalga oshirishingiz mumkin.</p>
+            <div class="payment-badges">
+              <span>Payme</span><span>Click</span><span>Uzum</span><span>Uzcard</span><span>Humo</span><span>Visa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonials-box">
+        <span class="section-tag">MIJOZLAR FIKRI</span>
+        <h3>Kitobxonlarimiz biz haqimizda</h3>
+        <div class="testimonial-card">
+          <div class="t-stars">★★★★★</div>
+          <p>"BOOK WORLD saytidan 4 ta biznes va dasturlashga oid kitob buyurtma qildim. Ertasi kuni ertalab yetib keldi. Sifati a'lo!"</p>
+          <div class="t-author"><div class="t-avatar">S</div><div><strong>Sardor Rahimov</strong><span>Toshkent</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-stars">★★★★★</div>
+          <p>"Badiiy adabiyotlar tanlovi juda boy. Muqovalar sifati va chegirmalar menga juda yoqdi."</p>
+          <div class="t-author"><div class="t-avatar">M</div><div><strong>Madina Karimova</strong><span>Samarqand</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-stars">★★★★★</div>
+          <p>"Farzandlarim uchun bolalar kitoblari bo'limidan ajoyib kitoblar oldim. Tez va ishonchli."</p>
+          <div class="t-author"><div class="t-avatar">J</div><div><strong>Javohir Tursunov</strong><span>Buxoro</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box">
+        <div class="newsletter-text">
+          <span class="section-tag">YANGILIKLARGA OBUNA</span>
+          <h2>Yangi nashrlar va chegirmalardan xabardor bo'ling!</h2>
+          <p>Obuna bo'ling va birinchi xaridingiz uchun 15% chegirma promokodini oling.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Email manzilingizni kiriting..." required />
+          <button type="submit" class="btn btn-gold">Obuna bo'lish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo footer-logo">
+          <span class="logo-icon">BW</span>
+          <span class="logo-text">BOOK <span class="gold-text">WORLD</span></span>
+        </a>
+        <p class="footer-about">O'zbekistondagi eng zamonaviy premium onlayn kitob do'koni.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://t.me" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Foydali havolalar</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Bosh sahifa</a></li>
+          <li><a href="#catalog">Barcha kitoblar</a></li>
+          <li><a href="#categories-section">Kategoriyalar</a></li>
+          <li><a href="#bestsellers">Bestsellerlar</a></li>
+          <li><a href="#discounts">Chegirmalar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kategoriyalar</h4>
+        <ul class="footer-links">
+          <li><a href="#catalog" data-footer-cat="Badiiy adabiyot">Badiiy adabiyot</a></li>
+          <li><a href="#catalog" data-footer-cat="Biznes va iqtisod">Biznes va iqtisod</a></li>
+          <li><a href="#catalog" data-footer-cat="Dasturlash va IT">Dasturlash va IT</a></li>
+          <li><a href="#catalog" data-footer-cat="Psixologiya">Psixologiya</a></li>
+          <li><a href="#catalog" data-footer-cat="Shaxsiy rivojlanish">Shaxsiy rivojlanish</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Aloqa ma'lumotlari</h4>
+        <ul class="footer-contact">
+          <li>Toshkent sh., Amir Temur ko'chasi, 108-uy</li>
+          <li><a href="tel:+998712000000">+998 (71) 200-00-00</a></li>
+          <li><a href="mailto:info@bookworld.uz">info@bookworld.uz</a></li>
+          <li>Har kuni: 09:00 - 22:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 BOOK WORLD. Barcha huquqlar himoyalangan.</p>
+        <p>Premium Online Bookstore</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="bookDetailModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <button id="closeDetailModal" class="modal-close-btn">X</button>
+      <div id="bookDetailContent"></div>
+    </div>
+  </div>
+
+  <div id="cartDrawerOverlay" class="drawer-overlay"></div>
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-header">
+      <h3>Savatcha (<span id="drawerCartCount">0</span>)</h3>
+      <button id="closeCartDrawer" class="drawer-close-btn">X</button>
+    </div>
+    <div id="cartItemsContainer" class="drawer-body"></div>
+    <div id="cartFooter" class="drawer-footer">
+      <div class="cart-summary-row"><span>Yetkazib berish:</span><span id="cartShippingText">20 000 so'm</span></div>
+      <div class="cart-summary-row total"><span>Jami to'lov:</span><strong id="cartTotalPrice">0 so'm</strong></div>
+      <button id="checkoutBtn" class="btn btn-gold btn-full">Buyurtma berish</button>
+    </div>
+  </aside>
+
+  <div id="wishlistDrawerOverlay" class="drawer-overlay"></div>
+  <aside id="wishlistDrawer" class="drawer">
+    <div class="drawer-header">
+      <h3>Sevimli kitoblar (<span id="drawerWishlistCount">0</span>)</h3>
+      <button id="closeWishlistDrawer" class="drawer-close-btn">X</button>
+    </div>
+    <div id="wishlistItemsContainer" class="drawer-body"></div>
+  </aside>
+
+  <div id="checkoutModal" class="modal-overlay">
+    <div class="modal-dialog checkout-dialog">
+      <button id="closeCheckoutModal" class="modal-close-btn">X</button>
+      <span class="section-tag">BUYURTMANI RASMIYLASHTIRISH</span>
+      <h2 style="margin-bottom: 10px;">Yetkazib berish ma'lumotlari</h2>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-group">
+          <label for="customerName">Ism va familiyangiz *</label>
+          <input type="text" id="customerName" required placeholder="Azizbek Karimov" />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Telefon raqamingiz *</label>
+          <input type="tel" id="customerPhone" required placeholder="+998 90 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label for="customerAddress">Manzil *</label>
+          <input type="text" id="customerAddress" required placeholder="Toshkent sh., Yunusobod tumani..." />
+        </div>
+        <div class="form-group">
+          <label for="paymentMethod">To'lov usuli</label>
+          <select id="paymentMethod">
+            <option value="Naqd pul">Naqd pul (Qabul qilganda)</option>
+            <option value="Payme">Payme</option>
+            <option value="Click">Click</option>
+            <option value="Uzum Bank">Uzum Bank</option>
+            <option value="Karta">Terminal / Karta</option>
+          </select>
+        </div>
+        <div class="checkout-total-box">
+          <span>To'lanadigan summa:</span>
+          <strong id="checkoutFinalAmount">0 so'm</strong>
+        </div>
+        <button type="submit" class="btn btn-gold btn-full">Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    const CATEGORIES_META = [
+      { name: "Badiiy adabiyot", icon: "01" },
+      { name: "Biznes va iqtisod", icon: "02" },
+      { name: "Dasturlash va IT", icon: "03" },
+      { name: "Psixologiya", icon: "04" },
+      { name: "Tarix", icon: "05" },
+      { name: "Fantastika", icon: "06" },
+      { name: "Bolalar kitoblari", icon: "07" },
+      { name: "Shaxsiy rivojlanish", icon: "08" },
+      { name: "Ilm-fan", icon: "09" },
+      { name: "Detektiv", icon: "10" }
+    ];
+
+    const BOOKS_DATA = [
+      { id: 1, title: "O'tkan kunlar", author: "Abdulla Qodiriy", category: "Badiiy adabiyot", price: 75000, oldPrice: 95000, rating: 4.9, reviews: 412, popularity: 99, isBestseller: true, isNew: false, pages: 384, year: 2024, palette: ["#2c1810", "#c9a227", "#f5e6c8"], description: "O'zbek romanchiligi maktabining asoschisi Abdulla Qodiriyning Otabek va Kumushbibi muhabbati hamda XIX asr Turkiston hayoti tasvirlangan o'lmas asari.", authorBio: "Abdulla Qodiriy (1894-1938) - XX asr o'zbek adabiyotining eng yirik namoyandasi." },
+      { id: 2, title: "Mehrobdan chayon", author: "Abdulla Qodiriy", category: "Badiiy adabiyot", price: 68000, oldPrice: null, rating: 4.8, reviews: 289, popularity: 91, isBestseller: false, isNew: false, pages: 320, year: 2023, palette: ["#1e293b", "#d97706", "#fef3c7"], description: "Anvar va Ra'noning sadoqatli sevgisi va Qo'qon xonligi davri voqealari haqidagi tarixiy-badiiy roman.", authorBio: "Abdulla Qodiriy - o'zbek milliy uyg'onish davri adabiyotining zabardast vakili." },
+      { id: 3, title: "Dunyoning ishlari", author: "O'tkir Hoshimov", category: "Badiiy adabiyot", price: 62000, oldPrice: 78000, rating: 4.9, reviews: 375, popularity: 96, isBestseller: true, isNew: false, pages: 272, year: 2024, palette: ["#143628", "#e5c158", "#ecfdf5"], description: "Ona mehri, bolalik xotiralari va insoniy qadriyatlar haqidagi samimiy qissalar to'plami.", authorBio: "O'tkir Hoshimov (1941-2013) - O'zbekiston xalq yozuvchisi." },
+      { id: 4, title: "Alkimyogar", author: "Paulo Koelo", category: "Badiiy adabiyot", price: 59000, oldPrice: null, rating: 4.7, reviews: 340, popularity: 93, isBestseller: false, isNew: true, pages: 208, year: 2025, palette: ["#3b1d0e", "#f59e0b", "#fffbeb"], description: "O'z taqdiri va orzulari ortidan yo'lga chiqqan cho'pon yigit Santyagoning falsafiy sarguzashtlari.", authorBio: "Paulo Koelo - jahonning eng mashhur braziliyalik yozuvchisi." },
+      { id: 5, title: "Jinoyat va jazo", author: "Fyodor Dostoyevskiy", category: "Badiiy adabiyot", price: 89000, oldPrice: 110000, rating: 4.9, reviews: 298, popularity: 94, isBestseller: false, isNew: false, pages: 640, year: 2024, palette: ["#18181b", "#dc2626", "#f4f4f5"], description: "Inson ruhiyati, vijdon azobi va axloqiy tanlovlarning chuqur psixologik tahlili.", authorBio: "Fyodor Dostoyevskiy (1821-1881) - jahon psixologik realizm klassigi." },
+
+      { id: 6, title: "Boy ota, kambag'al ota", author: "Robert Kiyosaki", category: "Biznes va iqtisod", price: 72000, oldPrice: 88000, rating: 4.8, reviews: 450, popularity: 98, isBestseller: true, isNew: false, pages: 256, year: 2024, palette: ["#2e1065", "#eab308", "#f3e8ff"], description: "Moliyaviy savodxonlik, aktiv va passivlar farqi hamda investitsiya asoslari haqida kitob.", authorBio: "Robert Kiyosaki - amerikalik investor va moliyaviy ta'lim muallifi." },
+      { id: 7, title: "Noldan birga", author: "Piter Til", category: "Biznes va iqtisod", price: 84000, oldPrice: null, rating: 4.7, reviews: 215, popularity: 88, isBestseller: false, isNew: true, pages: 224, year: 2025, palette: ["#0f172a", "#38bdf8", "#e0f2fe"], description: "Innovatsion startaplar yaratish va yangi bozorlar ochish bo'yicha amaliy qo'llanma.", authorBio: "Piter Til - Silikon vodiysi investori, PayPal asoschilaridan biri." },
+      { id: 8, title: "Yaxshidan buyukka", author: "Jim Kollinz", category: "Biznes va iqtisod", price: 92000, oldPrice: 115000, rating: 4.8, reviews: 194, popularity: 89, isBestseller: false, isNew: false, pages: 368, year: 2024, palette: ["#450a0a", "#facc15", "#fef2f2"], description: "Kompaniyalar qanday qilib o'z sohasining yetakchisiga aylanishi haqidagi tadqiqot.", authorBio: "Jim Kollinz - menejment va kompaniyalar o'sishi tadqiqotchisi." },
+      { id: 9, title: "Tejamkor startap", author: "Erik Ris", category: "Biznes va iqtisod", price: 79000, oldPrice: null, rating: 4.6, reviews: 176, popularity: 84, isBestseller: false, isNew: false, pages: 312, year: 2023, palette: ["#064e3b", "#34d399", "#ecfdf5"], description: "Minimal xarajat bilan mahsulotni sinovdan o'tkazish va biznes qurish metodologiyasi.", authorBio: "Erik Ris - Lean Startup harakati asoschisi." },
+      { id: 10, title: "Pul psixologiyasi", author: "Morgan Hauzel", category: "Biznes va iqtisod", price: 76000, oldPrice: 92000, rating: 4.9, reviews: 330, popularity: 95, isBestseller: true, isNew: true, pages: 252, year: 2025, palette: ["#1e1b4b", "#c9a227", "#eef2ff"], description: "Moliyaviy qarorlar qabul qilishning psixologik jihatlari haqidagi mashhur asar.", authorBio: "Morgan Hauzel - moliyaviy tahlilchi va yozuvchi." },
+
+      { id: 11, title: "Clean Code", author: "Robert C. Martin", category: "Dasturlash va IT", price: 135000, oldPrice: 160000, rating: 4.9, reviews: 310, popularity: 97, isBestseller: true, isNew: false, pages: 464, year: 2024, palette: ["#090d16", "#22c55e", "#dcfce7"], description: "Toza, o'qilishi oson va barqaror dasturiy kod yozish tamoyillari.", authorBio: "Robert C. Martin - dasturiy injiniring mutaxassisi." },
+      { id: 12, title: "Algoritmlar asosi", author: "Tomas Kormen", category: "Dasturlash va IT", price: 165000, oldPrice: null, rating: 4.8, reviews: 185, popularity: 90, isBestseller: false, isNew: false, pages: 890, year: 2024, palette: ["#111827", "#f59e0b", "#f9fafb"], description: "Algoritmlar va ma'lumotlar tuzilmasi bo'yicha fundamental darslik.", authorBio: "Tomas Kormen - kompyuter fanlari professori." },
+      { id: 13, title: "Pragmatik dasturchi", author: "Endryu Xant", category: "Dasturlash va IT", price: 118000, oldPrice: 140000, rating: 4.8, reviews: 210, popularity: 89, isBestseller: false, isNew: true, pages: 352, year: 2025, palette: ["#1e1b4b", "#a855f7", "#faf5ff"], description: "Dasturiy ta'minot ishlab chiqishning amaliy falsafasi va kasbiy o'sish yo'llari.", authorBio: "Endryu Xant - dasturiy ta'minot arxitektori." },
+      { id: 14, title: "JavaScript qo'llanma", author: "Devid Flanagan", category: "Dasturlash va IT", price: 142000, oldPrice: null, rating: 4.7, reviews: 245, popularity: 92, isBestseller: false, isNew: false, pages: 704, year: 2024, palette: ["#272009", "#facc15", "#fefce8"], description: "Zamonaviy veb-dasturlash uchun JavaScript tilining to'liq qo'llanmasi.", authorBio: "Devid Flanagan - texnik kitoblar muallifi." },
+      { id: 15, title: "Sun'iy intellekt davri", author: "Kay-Fu Li", category: "Dasturlash va IT", price: 98000, oldPrice: 120000, rating: 4.8, reviews: 260, popularity: 94, isBestseller: false, isNew: true, pages: 336, year: 2025, palette: ["#0c192c", "#06b6d4", "#ecfeff"], description: "Sun'iy intellekt kelajak kasblari va iqtisodiyotini qanday o'zgartirishi haqida.", authorBio: "Kay-Fu Li - sun'iy intellekt bo'yicha ekspert." },
+
+      { id: 16, title: "Tez va sekin fikrlash", author: "Daniel Kaneman", category: "Psixologiya", price: 105000, oldPrice: 128000, rating: 4.9, reviews: 320, popularity: 96, isBestseller: true, isNew: false, pages: 512, year: 2024, palette: ["#1e293b", "#c9a227", "#f8fafc"], description: "Inson miyasining fikrlash tizimlari va qaror qabul qilish psixologiyasi.", authorBio: "Daniel Kaneman - Nobel mukofoti laureati, psixolog." },
+      { id: 17, title: "Ta'sir psixologiyasi", author: "Robert Chaldini", category: "Psixologiya", price: 82000, oldPrice: null, rating: 4.8, reviews: 274, popularity: 91, isBestseller: false, isNew: false, pages: 344, year: 2024, palette: ["#31102f", "#f43f5e", "#fff1f2"], description: "Ishontirish va ijtimoiy ta'sirning asosiy psixologik tamoyillari.", authorBio: "Robert Chaldini - psixologiya va marketing professori." },
+      { id: 18, title: "Inson mazmun izlab", author: "Viktor Frankl", category: "Psixologiya", price: 64000, oldPrice: 79000, rating: 4.9, reviews: 390, popularity: 95, isBestseller: false, isNew: false, pages: 216, year: 2023, palette: ["#1c1917", "#d97706", "#fafaf9"], description: "Sinovlarda ham hayot ma'nosini saqlab qolish va ruhiy matonat haqida asar.", authorBio: "Viktor Frankl (1905-1997) - psixiatr va logoterapiya asoschisi." },
+      { id: 19, title: "Emotsional intellekt", author: "Daniel Goulman", category: "Psixologiya", price: 88000, oldPrice: null, rating: 4.7, reviews: 230, popularity: 87, isBestseller: false, isNew: true, pages: 384, year: 2025, palette: ["#0f292e", "#14b8a6", "#f0fdfa"], description: "Hissiy intellektning muvaffaqiyatdagi o'rni haqidagi mashhur kitob.", authorBio: "Daniel Goulman - amerikalik psixolog." },
+      { id: 20, title: "Ishonch kuchi", author: "Brayan Treysi", category: "Psixologiya", price: 65000, oldPrice: 80000, rating: 4.7, reviews: 215, popularity: 86, isBestseller: false, isNew: false, pages: 240, year: 2024, palette: ["#1e1b4b", "#eab308", "#fefce8"], description: "O'ziga ishonchni oshirish va ichki salohiyatni ro'yobga chiqarish usullari.", authorBio: "Brayan Treysi - shaxsiy samaradorlik spikeri." },
+
+      { id: 21, title: "Sapiens tarixi", author: "Yuval Noy Xarari", category: "Tarix", price: 112000, oldPrice: 138000, rating: 4.9, reviews: 430, popularity: 98, isBestseller: true, isNew: false, pages: 496, year: 2024, palette: ["#291d12", "#e5c158", "#fef3c7"], description: "Insoniyatning evolyutsion va tarixiy taraqqiyoti haqidagi keng qamrovli asar.", authorBio: "Yuval Noy Xarari - tarix professori va yozuvchi." },
+      { id: 22, title: "Temur tuzuklari", author: "Amir Temur", category: "Tarix", price: 95000, oldPrice: null, rating: 4.9, reviews: 365, popularity: 95, isBestseller: false, isNew: false, pages: 288, year: 2024, palette: ["#0c2442", "#c9a227", "#eff6ff"], description: "Davlat boshqaruvi, adolat va saltanat yuritish qoidalari jamlangan meros.", authorBio: "Amir Temur (1336-1405) - buyuk sarkarda va davlat arbobi." },
+      { id: 23, title: "Boburnoma", author: "Zahiriddin Bobur", category: "Tarix", price: 108000, oldPrice: 130000, rating: 4.9, reviews: 312, popularity: 93, isBestseller: false, isNew: false, pages: 448, year: 2024, palette: ["#143628", "#c9a227", "#f0fdf4"], description: "Markaziy Osiyo va Hindiston tarixi hamda madaniyatini yorituvchi memuar asar.", authorBio: "Zahiriddin Muhammad Bobur (1483-1530) - shoh, olim va shoir." },
+      { id: 24, title: "Ipak yo'li tarixi", author: "Piter Frankopan", category: "Tarix", price: 124000, oldPrice: null, rating: 4.8, reviews: 178, popularity: 85, isBestseller: false, isNew: true, pages: 560, year: 2025, palette: ["#3b1728", "#f59e0b", "#fdf2f8"], description: "Buyuk Ipak yo'li va Markaziy Osiyoning global tarixdagi o'rni haqida.", authorBio: "Piter Frankopan - Oksford universiteti tarix professori." },
+      { id: 25, title: "Qurollar va po'lat", author: "Jared Daymond", category: "Tarix", price: 115000, oldPrice: 135000, rating: 4.7, reviews: 190, popularity: 86, isBestseller: false, isNew: false, pages: 528, year: 2023, palette: ["#1f2937", "#9ca3af", "#f3f4f6"], description: "Turli qit'alardagi xalqlar rivojlanish sur'ati farqlari haqidagi tadqiqot.", authorBio: "Jared Daymond - professor, Pulitser mukofoti sovrindori." },
+
+      { id: 26, title: "Dyuna", author: "Frenk Gerbert", category: "Fantastika", price: 110000, oldPrice: 132000, rating: 4.9, reviews: 380, popularity: 96, isBestseller: true, isNew: false, pages: 688, year: 2024, palette: ["#431407", "#f97316", "#fff7ed"], description: "Sahro sayyorasidagi hokimiyat va taqdir haqidagi ilmiy fantastik epopeya.", authorBio: "Frenk Gerbert (1920-1986) - mashhur fantast yozuvchi." },
+      { id: 27, title: "1984", author: "Jorj Oruell", category: "Fantastika", price: 63000, oldPrice: 78000, rating: 4.9, reviews: 460, popularity: 98, isBestseller: true, isNew: false, pages: 320, year: 2024, palette: ["#18181b", "#ef4444", "#fafafa"], description: "Erkinlik va haqiqat uchun kurash tasvirlangan mashhur antiutopik roman.", authorBio: "Jorj Oruell (1903-1950) - ingliz yozuvchisi va publitsisti." },
+      { id: 28, title: "451 daraja", author: "Rey Bredberi", category: "Fantastika", price: 58000, oldPrice: null, rating: 4.8, reviews: 295, popularity: 90, isBestseller: false, isNew: false, pages: 224, year: 2024, palette: ["#450a0a", "#f97316", "#fef2f2"], description: "Kitoblar va mutolaani saqlab qolishga intilgan qahramon haqidagi fantastik asar.", authorBio: "Rey Bredberi (1920-2012) - fantastika janri ustasi." },
+      { id: 29, title: "Marslik", author: "Endi Veyr", category: "Fantastika", price: 86000, oldPrice: 102000, rating: 4.8, reviews: 240, popularity: 88, isBestseller: false, isNew: true, pages: 384, year: 2025, palette: ["#7c2d12", "#fb923c", "#fff7ed"], description: "Marsda qolib ketgan astronavtning ilm-fan yordamida tirik qolish kurashi.", authorBio: "Endi Veyr - zamonaviy ilmiy fantastika yozuvchisi." },
+      { id: 30, title: "Sariq devni minib", author: "X. To'xtaboyev", category: "Fantastika", price: 55000, oldPrice: null, rating: 4.9, reviews: 350, popularity: 93, isBestseller: false, isNew: false, pages: 264, year: 2024, palette: ["#3f2e06", "#eab308", "#fefce8"], description: "Sehrli qalpoqcha topib olgan Hoshimjonning sarguzasht-fantastik romani.", authorBio: "Xudoyberdi To'xtaboyev (1932-2021) - O'zbekiston xalq yozuvchisi." },
+
+      { id: 31, title: "Kichkina shahzoda", author: "Sent-Ekzyuperi", category: "Bolalar kitoblari", price: 49000, oldPrice: 62000, rating: 4.9, reviews: 490, popularity: 99, isBestseller: true, isNew: false, pages: 128, year: 2024, palette: ["#1e3a8a", "#facc15", "#eff6ff"], description: "Do'stlik, mas'uliyat va mehr haqida bolalar hamda kattalar uchun ertak.", authorBio: "Antuan de Sent-Ekzyuperi (1900-1944) - fransuz yozuvchisi va uchuvchi." },
+      { id: 32, title: "Garri Potter", author: "Joanna Rouling", category: "Bolalar kitoblari", price: 94000, oldPrice: 115000, rating: 4.9, reviews: 410, popularity: 97, isBestseller: false, isNew: false, pages: 352, year: 2024, palette: ["#3b0764", "#f59e0b", "#faf5ff"], description: "Sehrgarlik maktabidagi sarguzashtlar va sodiq do'stlik haqidagi roman.", authorBio: "J.K. Rouling - mashhur bolalar va fentezi yozuvchisi." },
+      { id: 33, title: "Shum bola", author: "G'afur G'ulom", category: "Bolalar kitoblari", price: 48000, oldPrice: null, rating: 4.8, reviews: 315, popularity: 92, isBestseller: false, isNew: false, pages: 192, year: 2024, palette: ["#14532d", "#eab308", "#f0fdf4"], description: "Ziyrak va quvnoq Qoravoyning sarguzashtlari tasvirlangan sara asar.", authorBio: "G'afur G'ulom (1903-1966) - O'zbekiston xalq shoiri." },
+      { id: 34, title: "Alisa mo'jizalarda", author: "Lyuis Kerroll", category: "Bolalar kitoblari", price: 54000, oldPrice: 68000, rating: 4.7, reviews: 225, popularity: 85, isBestseller: false, isNew: true, pages: 176, year: 2025, palette: ["#0f766e", "#fcd34d", "#f0fdfa"], description: "Sehrli olamga tushib qolgan Alisaning qiziqarli uchrashuvlari.", authorBio: "Lyuis Kerroll (1832-1898) - yozuvchi va matematik." },
+      { id: 35, title: "O'zbek xalq ertaklari", author: "Xalq og'zaki ijodi", category: "Bolalar kitoblari", price: 78000, oldPrice: null, rating: 4.9, reviews: 280, popularity: 91, isBestseller: false, isNew: false, pages: 304, year: 2024, palette: ["#4c1d95", "#c9a227", "#f5f3ff"], description: "Eng sara o'zbek xalq ertaklari jamlangan maxsus to'plam.", authorBio: "Xalqimizning asrlar davomida yaratilgan ma'naviy merosi." },
+
+      { id: 36, title: "Atom odatlar", author: "Jeyms Klir", category: "Shaxsiy rivojlanish", price: 79000, oldPrice: 98000, rating: 4.9, reviews: 520, popularity: 100, isBestseller: true, isNew: false, pages: 320, year: 2024, palette: ["#1e293b", "#eab308", "#f8fafc"], description: "Kichik kundalik odatlar orqali katta natijalarga erishish tizimi.", authorBio: "Jeyms Klir - odatlar va samaradorlik bo'yicha ekspert." },
+      { id: 37, title: "7 ko'nikma", author: "Stiven Kovi", category: "Shaxsiy rivojlanish", price: 89000, oldPrice: 110000, rating: 4.8, reviews: 345, popularity: 94, isBestseller: false, isNew: false, pages: 384, year: 2024, palette: ["#0f172a", "#c9a227", "#f1f5f9"], description: "Samaradorlik va yetakchilikning asosiy tamoyillari bayon etilgan kitob.", authorBio: "Stiven Kovi (1932-2012) - yetakchilik bo'yicha maslahatchi." },
+      { id: 38, title: "Diqqat (Deep Work)", author: "Kel Nyuport", category: "Shaxsiy rivojlanish", price: 74000, oldPrice: null, rating: 4.8, reviews: 260, popularity: 90, isBestseller: false, isNew: true, pages: 296, year: 2025, palette: ["#042f2e", "#2dd4bf", "#f0fdfa"], description: "Chalg'ituvchi omillarsiz chuqur ishlash va natijadorlik qoidalari.", authorBio: "Kel Nyuport - professor va yozuvchi." },
+      { id: 39, title: "Tonggi mo'jiza", author: "Xel Elrod", category: "Shaxsiy rivojlanish", price: 62000, oldPrice: 76000, rating: 4.7, reviews: 240, popularity: 87, isBestseller: false, isNew: false, pages: 232, year: 2024, palette: ["#431407", "#facc15", "#fffbeb"], description: "Ertalabki odatlar orqali kunni samarali boshlash usullari.", authorBio: "Xel Elrod - motivatsion spiker va yozuvchi." },
+      { id: 40, title: "Ikigai siri", author: "Ektor Garsiya", category: "Shaxsiy rivojlanish", price: 66000, oldPrice: null, rating: 4.8, reviews: 290, popularity: 91, isBestseller: false, isNew: false, pages: 208, year: 2024, palette: ["#1e3a8a", "#93c5fd", "#eff6ff"], description: "Mazmunli va baxtli hayot kechirishning yaponcha falsafasi.", authorBio: "Ektor Garsiya - yapon madaniyati tadqiqotchisi." },
+
+      { id: 41, title: "Vaqt tarixi", author: "Stiven Xoking", category: "Ilm-fan", price: 85000, oldPrice: 105000, rating: 4.9, reviews: 355, popularity: 95, isBestseller: true, isNew: false, pages: 256, year: 2024, palette: ["#090d16", "#818cf8", "#eef2ff"], description: "Koinot, qora tuynuklar va zamon tabiatiga bag'ishlangan ilmiy asar.", authorBio: "Stiven Xoking (1942-2018) - mashhur nazariyotchi fizik." },
+      { id: 42, title: "Kosmos", author: "Karl Sagan", category: "Ilm-fan", price: 116000, oldPrice: null, rating: 4.9, reviews: 270, popularity: 92, isBestseller: false, isNew: false, pages: 416, year: 2024, palette: ["#0c0a2a", "#facc15", "#fefce8"], description: "Yulduzlar olami va koinotni anglash sayohati haqidagi kitob.", authorBio: "Karl Sagan (1934-1996) - astronom va astrofizik." },
+      { id: 43, title: "Xudbin gen", author: "Richard Dokinz", category: "Ilm-fan", price: 96000, oldPrice: 118000, rating: 4.8, reviews: 195, popularity: 86, isBestseller: false, isNew: true, pages: 368, year: 2025, palette: ["#064e3b", "#6ee7b7", "#ecfdf5"], description: "Evolyutsion biologiya va genetika qonuniyatlari tahlili.", authorBio: "Richard Dokinz - evolyutsion biologiya professori." },
+      { id: 44, title: "Astrofizika", author: "Nil Tayson", category: "Ilm-fan", price: 69000, oldPrice: null, rating: 4.8, reviews: 245, popularity: 89, isBestseller: false, isNew: false, pages: 224, year: 2024, palette: ["#1e1b4b", "#c084fc", "#faf5ff"], description: "Koinot qonunlari haqida qisqa va tushunarli ilmiy qo'llanma.", authorBio: "Nil Degrass Tayson - astrofizik va olim." },
+      { id: 45, title: "Miya hikoyasi", author: "Devid Iglman", category: "Ilm-fan", price: 84000, oldPrice: 99000, rating: 4.8, reviews: 210, popularity: 88, isBestseller: false, isNew: false, pages: 288, year: 2024, palette: ["#31102f", "#f472b6", "#fdf2f8"], description: "Inson miyasining ishlash tamoyillari va neyrobiologiya sirlari.", authorBio: "Devid Iglman - neyrobiolog va yozuvchi." },
+
+      { id: 46, title: "Sherlok Xolms", author: "Artur Konan Doyl", category: "Detektiv", price: 78000, oldPrice: 96000, rating: 4.9, reviews: 410, popularity: 97, isBestseller: true, isNew: false, pages: 432, year: 2024, palette: ["#1c1917", "#c9a227", "#f5f5f4"], description: "Mashhur izquvar Sherlok Xolmsning eng qiziqarli tergovlari.", authorBio: "Artur Konan Doyl (1859-1930) - detektiv janr klassigi." },
+      { id: 47, title: "O'nta negr bolasi", author: "Agata Kristi", category: "Detektiv", price: 67000, oldPrice: 82000, rating: 4.9, reviews: 375, popularity: 96, isBestseller: false, isNew: false, pages: 272, year: 2024, palette: ["#18181b", "#eab308", "#fafafa"], description: "Oxirgi sahifagacha sir saqlanadigan mashhur detektiv roman.", authorBio: "Agata Kristi (1890-1976) - jahon detektiv ustasi." },
+      { id: 48, title: "Sharq ekspressi", author: "Agata Kristi", category: "Detektiv", price: 65000, oldPrice: null, rating: 4.8, reviews: 310, popularity: 92, isBestseller: false, isNew: false, pages: 288, year: 2024, palette: ["#271515", "#f59e0b", "#fef2f2"], description: "Erkyul Puaro ishtirokidagi eng mashhur jinoyat tergovi.", authorBio: "Agata Kristi - Erkyul Puaro obrazining yaratuvchisi." },
+      { id: 49, title: "Da Vinchi kodi", author: "Den Braun", category: "Detektiv", price: 92000, oldPrice: 112000, rating: 4.8, reviews: 340, popularity: 93, isBestseller: false, isNew: true, pages: 480, year: 2025, palette: ["#2c1518", "#e5c158", "#fff1f2"], description: "Tarixiy ramzlar va sirli jumboqlar haqidagi intellektual triller.", authorBio: "Den Braun - mashhur triller va detektiv muallifi." },
+      { id: 50, title: "Shaytanat", author: "Tohir Malik", category: "Detektiv", price: 86000, oldPrice: 105000, rating: 4.9, reviews: 445, popularity: 98, isBestseller: true, isNew: false, pages: 416, year: 2024, palette: ["#0f172a", "#c9a227", "#f8fafc"], description: "O'zbek detektiv adabiyotining eng mashhur ko'p qismli asari.", authorBio: "Tohir Malik (1946-2019) - O'zbekiston xalq yozuvchisi." }
+    ];
+
+    function readStorage(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; }
+    }
+    function writeStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let cart = readStorage("bookworld_cart");
+    let wishlist = readStorage("bookworld_wishlist");
+    let filterState = { search: "", category: "all", sort: "default" };
+
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+    }
+
+    function getDiscountPercent(price, oldPrice) {
+      if (!oldPrice || oldPrice <= price) return 0;
+      return Math.round(((oldPrice - price) / oldPrice) * 100);
+    }
+
+    function escapeXML(str) {
+      return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, "")
+        .replace(/'/g, "'");
+    }
+
+    function getRealisticSceneSVG(book, accent, light) {
+      switch (book.category) {
+        case "Badiiy adabiyot":
+          return '<g transform="translate(0,8)">' +
+            '<path d="M36 164 Q89 152 89 164 Q89 152 142 164 L142 126 Q89 114 89 126 Q89 114 36 126 Z" fill="' + light + '" opacity="0.92"/>' +
+            '<line x1="89" y1="126" x2="89" y2="164" stroke="#5c4033" stroke-width="1.5"/>' +
+            '<path d="M52 106 Q89 72 126 106" fill="none" stroke="' + accent + '" stroke-width="2"/>' +
+            '<circle cx="89" cy="90" r="8" fill="' + accent + '" opacity="0.85"/>' +
+            '<path d="M28 168 L150 168" stroke="' + accent + '" stroke-width="2.5" stroke-linecap="round"/>' +
+            '</g>';
+
+        case "Biznes va iqtisod":
+          return '<g transform="translate(0,10)">' +
+            '<line x1="42" y1="164" x2="138" y2="164" stroke="' + light + '" stroke-width="1.5" opacity="0.7"/>' +
+            '<rect x="50" y="136" width="14" height="28" rx="2" fill="' + accent + '" opacity="0.7"/>' +
+            '<rect x="72" y="122" width="14" height="42" rx="2" fill="' + accent + '" opacity="0.85"/>' +
+            '<rect x="94" y="106" width="14" height="58" rx="2" fill="' + accent + '"/>' +
+            '<rect x="116" y="90" width="14" height="74" rx="2" fill="' + light + '"/>' +
+            '<polyline points="57,128 79,112 101,96 123,78" fill="none" stroke="' + light + '" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<polygon points="123,78 114,80 121,87" fill="' + light + '"/>' +
+            '</g>';
+
+        case "Dasturlash va IT":
+          return '<g transform="translate(0,8)">' +
+            '<rect x="42" y="90" width="94" height="62" rx="6" fill="#090d16" stroke="' + accent + '" stroke-width="2"/>' +
+            '<circle cx="52" cy="99" r="2.5" fill="#ef4444"/>' +
+            '<circle cx="60" cy="99" r="2.5" fill="#eab308"/>' +
+            '<circle cx="68" cy="99" r="2.5" fill="#22c55e"/>' +
+            '<text x="52" y="118" fill="' + accent + '" font-family="monospace" font-size="11" font-weight="bold"></></text>' +
+            '<line x1="74" y1="115" x2="122" y2="115" stroke="' + light + '" stroke-width="2" opacity="0.8"/>' +
+            '<line x1="52" y1="127" x2="108" y2="127" stroke="' + accent + '" stroke-width="2" opacity="0.85"/>' +
+            '<line x1="52" y1="139" x2="126" y2="139" stroke="' + light + '" stroke-width="2" opacity="0.65"/>' +
+            '<rect x="74" y="152" width="30" height="5" fill="' + accent + '" opacity="0.7"/>' +
+            '<rect x="58" y="157" width="62" height="4" rx="2" fill="' + light + '" opacity="0.8"/>' +
+            '</g>';
+
+        case "Psixologiya":
+          return '<g transform="translate(0,8)">' +
+            '<path d="M89 84 C68 84 56 100 56 118 C56 128 60 135 65 140 L65 162 L106 162 L106 146 C116 142 122 132 122 118 C122 100 108 84 89 84 Z" fill="none" stroke="' + light + '" stroke-width="2"/>' +
+            '<circle cx="82" cy="112" r="10" fill="none" stroke="' + accent + '" stroke-width="1.6"/>' +
+            '<circle cx="97" cy="116" r="8" fill="none" stroke="' + accent + '" stroke-width="1.6"/>' +
+            '<path d="M77 128 Q89 136 101 128" fill="none" stroke="' + accent + '" stroke-width="1.6"/>' +
+            '</g>';
+
+        case "Tarix":
+          return '<g transform="translate(0,8)">' +
+            '<path d="M44 164 L134 164" stroke="' + accent + '" stroke-width="2.5"/>' +
+            '<rect x="50" y="156" width="78" height="8" fill="' + accent + '" opacity="0.75"/>' +
+            '<rect x="56" y="114" width="10" height="42" fill="' + light + '" opacity="0.85"/>' +
+            '<rect x="84" y="114" width="10" height="42" fill="' + light + '" opacity="0.85"/>' +
+            '<rect x="112" y="114" width="10" height="42" fill="' + light + '" opacity="0.85"/>' +
+            '<path d="M46 114 Q89 76 132 114 Z" fill="' + accent + '" opacity="0.85"/>' +
+            '<circle cx="89" cy="82" r="5" fill="' + light + '"/>' +
+            '</g>';
+
+        case "Fantastika":
+          return '<g transform="translate(0,8)">' +
+            '<circle cx="89" cy="126" r="24" fill="' + accent + '" opacity="0.85"/>' +
+            '<ellipse cx="89" cy="126" rx="44" ry="11" transform="rotate(-18 89 126)" fill="none" stroke="' + light + '" stroke-width="2.2"/>' +
+            '<circle cx="56" cy="94" r="2.2" fill="' + light + '"/>' +
+            '<circle cx="124" cy="98" r="2.5" fill="' + light + '"/>' +
+            '<circle cx="122" cy="154" r="2" fill="' + light + '"/>' +
+            '<circle cx="52" cy="150" r="2.2" fill="' + light + '"/>' +
+            '</g>';
+
+        case "Bolalar kitoblari":
+          return '<g transform="translate(0,8)">' +
+            '<circle cx="118" cy="94" r="11" fill="' + accent + '"/>' +
+            '<path d="M28 164 Q64 128 102 164 Z" fill="' + accent + '" opacity="0.55"/>' +
+            '<path d="M74 164 Q112 122 150 164 Z" fill="' + light + '" opacity="0.45"/>' +
+            '<polygon points="62,92 65,99 73,99 67,104 69,111 62,107 55,111 57,104 51,99 59,99" fill="' + light + '"/>' +
+            '</g>';
+
+        case "Shaxsiy rivojlanish":
+          return '<g transform="translate(0,8)">' +
+            '<path d="M89 164 L89 112" stroke="' + accent + '" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<path d="M89 138 Q66 134 62 114 Q84 114 89 134" fill="' + accent + '" opacity="0.85"/>' +
+            '<path d="M89 128 Q112 122 116 102 Q94 104 89 124" fill="' + light + '" opacity="0.9"/>' +
+            '<path d="M89 114 Q76 92 89 80 Q102 92 89 114" fill="' + accent + '"/>' +
+            '<line x1="56" y1="164" x2="122" y2="164" stroke="' + light + '" stroke-width="2"/>' +
+            '</g>';
+
+        case "Ilm-fan":
+          return '<g transform="translate(0,8)">' +
+            '<ellipse cx="89" cy="124" rx="38" ry="15" fill="none" stroke="' + accent + '" stroke-width="1.8"/>' +
+            '<ellipse cx="89" cy="124" rx="38" ry="15" transform="rotate(60 89 124)" fill="none" stroke="' + light + '" stroke-width="1.8"/>' +
+            '<ellipse cx="89" cy="124" rx="38" ry="15" transform="rotate(-60 89 124)" fill="none" stroke="' + accent + '" stroke-width="1.8"/>' +
+            '<circle cx="89" cy="124" r="7" fill="' + light + '"/>' +
+            '</g>';
+
+        case "Detektiv":
+        default:
+          return '<g transform="translate(0,8)">' +
+            '<circle cx="82" cy="118" r="22" fill="rgba(255,255,255,0.08)" stroke="' + accent + '" stroke-width="3.2"/>' +
+            '<line x1="98" y1="134" x2="124" y2="160" stroke="' + light + '" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<text x="82" y="125" text-anchor="middle" fill="' + light + '" font-family="Georgia, serif" font-size="20" font-weight="bold">?</text>' +
+            '</g>';
+      }
+    }
+
+    function generateBookCoverSVG(book) {
+      const bg = book.palette[0];
+      const accent = book.palette[1];
+      const light = book.palette[2];
+      const uid = "grad" + book.id;
+      const words = book.title.split(" ");
+      let line1 = "";
+      let line2 = "";
+      words.forEach(function (w) {
+        if ((line1 + " " + w).trim().length <= 15 && !line2) {
+          line1 = (line1 + " " + w).trim();
+        } else {
+          line2 = (line2 + " " + w).trim();
+        }
+      });
+      if (line2.length > 17) line2 = line2.slice(0, 15) + "...";
+
+      return '<svg viewBox="0 0 170 240" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">' +
+        '<defs><linearGradient id="' + uid + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<stop offset="0%" stop-color="' + bg + '"/>' +
+        '<stop offset="100%" stop-color="#09090b"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="170" height="240" fill="url(#' + uid + ')"/>' +
+        '<rect x="0" y="0" width="12" height="240" fill="rgba(0,0,0,0.48)"/>' +
+        '<rect x="20" y="12" width="138" height="216" rx="4" fill="none" stroke="' + accent + '" stroke-width="0.9" opacity="0.5"/>' +
+        '<text x="89" y="28" text-anchor="middle" fill="' + accent + '" font-family="sans-serif" font-size="6.8" font-weight="700" letter-spacing="1.1">' + escapeXML(book.category.toUpperCase()) + '</text>' +
+        '<text x="89" y="52" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="14.5" font-weight="700">' + escapeXML(line1) + '</text>' +
+        '<text x="89" y="70" text-anchor="middle" fill="' + light + '" font-family="Georgia, serif" font-size="13.5" font-weight="700">' + escapeXML(line2) + '</text>' +
+        getRealisticSceneSVG(book, accent, light) +
+        '<line x1="50" y1="186" x2="128" y2="186" stroke="' + accent + '" stroke-width="1" opacity="0.6"/>' +
+        '<text x="89" y="202" text-anchor="middle" fill="#e4e4e7" font-family="sans-serif" font-size="8.5" font-weight="600">' + escapeXML(book.author) + '</text>' +
+        '<text x="89" y="219" text-anchor="middle" fill="' + accent + '" font-family="Georgia, serif" font-size="7.2" letter-spacing="2">BOOK WORLD</text>' +
+        '</svg>';
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(function () { el.remove(); }, 2700);
+    }
+
+    function createBookCardHTML(book) {
+      const discount = getDiscountPercent(book.price, book.oldPrice);
+      const isWish = wishlist.includes(book.id);
+      const tag = book.isBestseller
+        ? '<span class="tag-badge">BESTSELLER</span>'
+        : (book.isNew ? '<span class="tag-badge">YANGI</span>' : "");
+
+      return '<article class="book-card">' +
+        '<div class="book-cover-wrapper">' +
+          (discount > 0 ? '<span class="discount-badge">-' + discount + '%</span>' : '') +
+          tag +
+          '<button class="wishlist-card-btn ' + (isWish ? 'active' : '') + '" onclick="toggleWishlist(' + book.id + ')" title="Sevimlilar">♥</button>' +
+          '<div class="book-cover-art" onclick="openBookDetail(' + book.id + ')">' + generateBookCoverSVG(book) + '</div>' +
+        '</div>' +
+        '<div class="book-info">' +
+          '<span class="book-category-label">' + book.category + '</span>' +
+          '<h3 class="book-title" onclick="openBookDetail(' + book.id + ')">' + book.title + '</h3>' +
+          '<p class="book-author">' + book.author + '</p>' +
+          '<div class="book-rating">' +
+            '<span class="stars">★★★★★</span>' +
+            '<span class="rating-num">' + book.rating.toFixed(1) + '</span>' +
+            '<span class="reviews-count">(' + book.reviews + ')</span>' +
+          '</div>' +
+          '<div class="book-price-row">' +
+            '<span class="current-price">' + formatPrice(book.price) + '</span>' +
+            (book.oldPrice ? '<span class="old-price">' + formatPrice(book.oldPrice) + '</span>' : '') +
+          '</div>' +
+          '<div class="book-card-actions">' +
+            '<button class="add-cart-btn" onclick="addToCart(' + book.id + ')">Savatchaga</button>' +
+            '<button class="detail-btn" onclick="openBookDetail(' + book.id + ')">Batafsil</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }
+
+    function renderCategoriesUI() {
+      const cardsGrid = document.getElementById("categoryCardsGrid");
+      const selectEl = document.getElementById("categoryFilter");
+      const pillsEl = document.getElementById("categoryPills");
+
+      cardsGrid.innerHTML = CATEGORIES_META.map(function (cat) {
+        const count = BOOKS_DATA.filter(function (b) { return b.category === cat.name; }).length;
+        return '<div class="category-card" data-category="' + cat.name + '" onclick="selectCategoryAndScroll(\'' + cat.name + '\')">' +
+          '<div class="cat-icon">' + cat.icon + '</div>' +
+          '<h3>' + cat.name + '</h3>' +
+          '<span>' + count + ' ta kitob</span>' +
+        '</div>';
+      }).join("");
+
+      selectEl.innerHTML = '<option value="all">Barcha kategoriyalar (50)</option>';
+      CATEGORIES_META.forEach(function (cat) {
+        const opt = document.createElement("option");
+        opt.value = cat.name;
+        opt.textContent = cat.name + " (5)";
+        selectEl.appendChild(opt);
+      });
+
+      let pillsHTML = '<button class="cat-pill active" data-cat="all" onclick="setCategoryFilter(\'all\')">Barchasi (50)</button>';
+      CATEGORIES_META.forEach(function (c) {
+        pillsHTML += '<button class="cat-pill" data-cat="' + c.name + '" onclick="setCategoryFilter(\'' + c.name + '\')">' + c.name + '</button>';
+      });
+      pillsEl.innerHTML = pillsHTML;
+    }
+
+    function getFilteredAndSortedBooks() {
+      let list = BOOKS_DATA.slice();
+      if (filterState.search.trim()) {
+        const q = filterState.search.toLowerCase().trim();
+        list = list.filter(function (b) {
+          return b.title.toLowerCase().includes(q) ||
+            b.author.toLowerCase().includes(q) ||
+            b.category.toLowerCase().includes(q);
+        });
+      }
+      if (filterState.category !== "all") {
+        list = list.filter(function (b) { return b.category === filterState.category; });
+      }
+      if (filterState.sort === "popular") list.sort(function (a, b) { return b.popularity - a.popularity; });
+      else if (filterState.sort === "price-asc") list.sort(function (a, b) { return a.price - b.price; });
+      else if (filterState.sort === "price-desc") list.sort(function (a, b) { return b.price - a.price; });
+      else if (filterState.sort === "rating-desc") list.sort(function (a, b) { return b.rating - a.rating; });
+      else list.sort(function (a, b) { return a.id - b.id; });
+      return list;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("booksGrid");
+      const countEl = document.getElementById("resultsCount");
+      const emptyEl = document.getElementById("emptyCatalogState");
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      const clearBtn = document.getElementById("clearCatalogSearch");
+
+      const list = getFilteredAndSortedBooks();
+      const active = filterState.search.trim() !== "" || filterState.category !== "all" || filterState.sort !== "default";
+      resetBtn.classList.toggle("hidden", !active);
+      clearBtn.classList.toggle("hidden", filterState.search === "");
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        countEl.textContent = "0 ta kitob topildi";
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      countEl.textContent = "Jami " + list.length + " ta kitob ko'rsatilmoqda";
+      grid.innerHTML = list.map(createBookCardHTML).join("");
+    }
+
+    function renderSpecialSections() {
+      document.getElementById("bestsellersGrid").innerHTML = BOOKS_DATA.filter(function (b) { return b.isBestseller; }).slice(0, 8).map(createBookCardHTML).join("");
+      document.getElementById("discountsGrid").innerHTML = BOOKS_DATA.filter(function (b) { return b.oldPrice; }).slice(0, 8).map(createBookCardHTML).join("");
+      document.getElementById("newArrivalsGrid").innerHTML = BOOKS_DATA.filter(function (b) { return b.isNew; }).slice(0, 8).map(createBookCardHTML).join("");
+    }
+
+    function setCategoryFilter(catName) {
+      filterState.category = catName;
+      document.getElementById("categoryFilter").value = catName;
+      document.querySelectorAll(".cat-pill").forEach(function (p) { p.classList.toggle("active", p.dataset.cat === catName); });
+      document.querySelectorAll(".category-card").forEach(function (c) { c.classList.toggle("active", c.dataset.category === catName); });
+      renderCatalog();
+    }
+
+    function selectCategoryAndScroll(catName) {
+      setCategoryFilter(catName);
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAllFilters() {
+      filterState = { search: "", category: "all", sort: "default" };
+      document.getElementById("catalogSearchInput").value = "";
+      document.getElementById("quickSearchInput").value = "";
+      document.getElementById("sortSelect").value = "default";
+      setCategoryFilter("all");
+    }
+
+    function saveCart() {
+      writeStorage("bookworld_cart", cart);
+      updateCartUI();
+    }
+
+    function addToCart(bookId) {
+      const book = BOOKS_DATA.find(function (b) { return b.id === bookId; });
+      if (!book) return;
+      const found = cart.find(function (i) { return i.id === bookId; });
+      if (found) found.qty += 1;
+      else cart.push({ id: bookId, qty: 1 });
+      saveCart();
+      showToast(book.title + " savatchaga qo'shildi");
+    }
+
+    function updateCartQty(bookId, delta) {
+      const item = cart.find(function (i) { return i.id === bookId; });
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(function (i) { return i.id !== bookId; });
+      saveCart();
+    }
+
+    function removeFromCart(bookId) {
+      cart = cart.filter(function (i) { return i.id !== bookId; });
+      saveCart();
+      showToast("Kitob savatchadan o'chirildi");
+    }
+
+    function updateCartUI() {
+      let totalQty = 0;
+      let subtotal = 0;
+      cart.forEach(function (item) {
+        const b = BOOKS_DATA.find(function (x) { return x.id === item.id; });
+        if (b) { totalQty += item.qty; subtotal += b.price * item.qty; }
+      });
+      const shipping = subtotal === 0 || subtotal >= 250000 ? 0 : 20000;
+      const grandTotal = subtotal + shipping;
+
+      document.getElementById("cartBadge").textContent = totalQty;
+      document.getElementById("drawerCartCount").textContent = totalQty;
+      document.getElementById("cartShippingText").textContent = shipping === 0 ? "Bepul" : formatPrice(shipping);
+      document.getElementById("cartTotalPrice").textContent = formatPrice(grandTotal);
+      document.getElementById("checkoutFinalAmount").textContent = formatPrice(grandTotal);
+
+      const container = document.getElementById("cartItemsContainer");
+      const footer = document.getElementById("cartFooter");
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="drawer-empty"><h4>Savatcha bo\'sh</h4><p>Kitob tanlang va savatchaga qo\'shing.</p></div>';
+        footer.classList.add("hidden");
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      container.innerHTML = cart.map(function (item) {
+        const b = BOOKS_DATA.find(function (x) { return x.id === item.id; });
+        if (!b) return "";
+        return '<div class="drawer-item">' +
+          '<div class="drawer-item-cover">' + generateBookCoverSVG(b) + '</div>' +
+          '<div class="drawer-item-info">' +
+            '<h4>' + b.title + '</h4>' +
+            '<p>' + b.author + '</p>' +
+            '<div class="drawer-item-price">' + formatPrice(b.price * item.qty) + '</div>' +
+            '<div class="qty-controls">' +
+              '<button class="qty-btn" onclick="updateCartQty(' + b.id + ', -1)">-</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button class="qty-btn" onclick="updateCartQty(' + b.id + ', 1)">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<button class="remove-item-btn" onclick="removeFromCart(' + b.id + ')">X</button>' +
+        '</div>';
+      }).join("");
+    }
+
+    function saveWishlist() {
+      writeStorage("bookworld_wishlist", wishlist);
+      updateWishlistUI();
+      renderCatalog();
+      renderSpecialSections();
+    }
+
+    function toggleWishlist(bookId) {
+      const book = BOOKS_DATA.find(function (b) { return b.id === bookId; });
+      if (!book) return;
+      if (wishlist.includes(bookId)) {
+        wishlist = wishlist.filter(function (id) { return id !== bookId; });
+        showToast(book.title + " sevimlilardan olib tashlandi");
+      } else {
+        wishlist.push(bookId);
+        showToast(book.title + " sevimlilarga qo'shildi");
+      }
+      saveWishlist();
+    }
+
+    function updateWishlistUI() {
+      document.getElementById("wishlistBadge").textContent = wishlist.length;
+      document.getElementById("drawerWishlistCount").textContent = wishlist.length;
+      const container = document.getElementById("wishlistItemsContainer");
+      if (wishlist.length === 0) {
+        container.innerHTML = '<div class="drawer-empty"><h4>Sevimlilar bo\'sh</h4><p>Yoqqan kitobdagi yurak belgisini bosing.</p></div>';
+        return;
+      }
+      container.innerHTML = wishlist.map(function (id) {
+        const b = BOOKS_DATA.find(function (x) { return x.id === id; });
+        if (!b) return "";
+        return '<div class="drawer-item">' +
+          '<div class="drawer-item-cover">' + generateBookCoverSVG(b) + '</div>' +
+          '<div class="drawer-item-info">' +
+            '<h4>' + b.title + '</h4>' +
+            '<p>' + b.author + '</p>' +
+            '<div class="drawer-item-price">' + formatPrice(b.price) + '</div>' +
+            '<button class="add-cart-btn" style="margin-top:6px;" onclick="addToCart(' + b.id + ')">Savatchaga</button>' +
+          '</div>' +
+          '<button class="remove-item-btn" onclick="toggleWishlist(' + b.id + ')">X</button>' +
+        '</div>';
+      }).join("");
+    }
+
+    function openBookDetail(bookId) {
+      const book = BOOKS_DATA.find(function (b) { return b.id === bookId; });
+      if (!book) return;
+      const discount = getDiscountPercent(book.price, book.oldPrice);
+      const related = BOOKS_DATA.filter(function (b) { return b.category === book.category && b.id !== book.id; }).slice(0, 3);
+
+      const relatedHTML = related.map(function (r) {
+        return '<div class="related-item" onclick="openBookDetail(' + r.id + ')">' +
+          '<div class="related-item-cover">' + generateBookCoverSVG(r) + '</div>' +
+          '<div><h5>' + r.title + '</h5><span>' + formatPrice(r.price) + '</span></div>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("bookDetailContent").innerHTML =
+        '<div class="detail-top-grid">' +
+          '<div class="detail-cover-box"><div class="book-cover-art">' + generateBookCoverSVG(book) + '</div></div>' +
+          '<div>' +
+            '<span class="section-tag">' + book.category + '</span>' +
+            '<h2 style="font-size: 2rem; margin-bottom: 6px;">' + book.title + '</h2>' +
+            '<p style="font-weight: 700; color: var(--gold-dark); margin-bottom: 8px;">Muallif: ' + book.author + '</p>' +
+            '<div class="book-rating"><span class="stars">★★★★★</span> <strong>' + book.rating + '</strong> (' + book.reviews + ' sharh)</div>' +
+            '<div class="book-price-row">' +
+              '<span class="current-price" style="font-size: 1.45rem;">' + formatPrice(book.price) + '</span>' +
+              (book.oldPrice ? '<span class="old-price">' + formatPrice(book.oldPrice) + '</span>' : '') +
+              (discount > 0 ? '<span class="discount-badge" style="position:static;">-' + discount + '%</span>' : '') +
+            '</div>' +
+            '<div class="detail-meta-list">' +
+              '<div><strong>Sahifalar:</strong> ' + book.pages + ' bet</div>' +
+              '<div><strong>Nashr yili:</strong> ' + book.year + '-yil</div>' +
+              '<div><strong>Muqova:</strong> Qattiq</div>' +
+              '<div><strong>Holati:</strong> <span style="color:var(--success);font-weight:700;">Mavjud</span></div>' +
+            '</div>' +
+            '<p class="detail-description">' + book.description + '</p>' +
+            '<div class="author-bio-box"><strong>Muallif haqida:</strong> ' + book.authorBio + '</div>' +
+            '<button class="btn btn-gold" onclick="addToCart(' + book.id + ')">Savatchaga qo\'shish</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="related-books-section">' +
+          '<h4>O\'xshash kitoblar</h4>' +
+          '<div class="related-grid">' + relatedHTML + '</div>' +
+        '</div>';
+
+      document.getElementById("bookDetailModal").classList.add("open");
+    }
+
+    function openCartDrawer() {
+      document.getElementById("cartDrawer").classList.add("open");
+      document.getElementById("cartDrawerOverlay").classList.add("open");
+    }
+    function closeCartDrawer() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("cartDrawerOverlay").classList.remove("open");
+    }
+    function openWishlistDrawer() {
+      document.getElementById("wishlistDrawer").classList.add("open");
+      document.getElementById("wishlistDrawerOverlay").classList.add("open");
+    }
+    function closeWishlistDrawer() {
+      document.getElementById("wishlistDrawer").classList.remove("open");
+      document.getElementById("wishlistDrawerOverlay").classList.remove("open");
+    }
+
+    renderCategoriesUI();
+    renderCatalog();
+    renderSpecialSections();
+    updateCartUI();
+    updateWishlistUI();
+
+    document.getElementById("hamburgerBtn").addEventListener("click", function () {
+      document.getElementById("navMenu").classList.toggle("open");
+    });
+    document.querySelectorAll(".nav-link").forEach(function (a) {
+      a.addEventListener("click", function () { document.getElementById("navMenu").classList.remove("open"); });
+    });
+
+    const qBar = document.getElementById("quickSearchBar");
+    const qInput = document.getElementById("quickSearchInput");
+    const cInput = document.getElementById("catalogSearchInput");
+
+    document.getElementById("navSearchBtn").addEventListener("click", function () {
+      qBar.classList.toggle("open");
+      if (qBar.classList.contains("open")) qInput.focus();
+    });
+    document.getElementById("closeQuickSearch").addEventListener("click", function () { qBar.classList.remove("open"); });
+
+    qInput.addEventListener("input", function (e) {
+      filterState.search = e.target.value;
+      cInput.value = e.target.value;
+      renderCatalog();
+    });
+    cInput.addEventListener("input", function (e) {
+      filterState.search = e.target.value;
+      qInput.value = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById("clearCatalogSearch").addEventListener("click", function () {
+      filterState.search = "";
+      qInput.value = "";
+      cInput.value = "";
+      renderCatalog();
+    });
+
+    document.getElementById("categoryFilter").addEventListener("change", function (e) { setCategoryFilter(e.target.value); });
+    document.getElementById("sortSelect").addEventListener("change", function (e) {
+      filterState.sort = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+    document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+
+    document.querySelectorAll("[data-footer-cat]").forEach(function (el) {
+      el.addEventListener("click", function () { setCategoryFilter(el.dataset.footerCat); });
+    });
+
+    document.getElementById("cartToggleBtn").addEventListener("click", openCartDrawer);
+    document.getElementById("closeCartDrawer").addEventListener("click", closeCartDrawer);
+    document.getElementById("cartDrawerOverlay").addEventListener("click", closeCartDrawer);
+
+    document.getElementById("wishlistToggleBtn").addEventListener("click", openWishlistDrawer);
+    document.getElementById("closeWishlistDrawer").addEventListener("click", closeWishlistDrawer);
+    document.getElementById("wishlistDrawerOverlay").addEventListener("click", closeWishlistDrawer);
+
+    const detailModal = document.getElementById("bookDetailModal");
+    document.getElementById("closeDetailModal").addEventListener("click", function () { detailModal.classList.remove("open"); });
+    detailModal.addEventListener("click", function (e) { if (e.target === detailModal) detailModal.classList.remove("open"); });
+
+    const checkoutModal = document.getElementById("checkoutModal");
+    document.getElementById("checkoutBtn").addEventListener("click", function () {
+      closeCartDrawer();
+      checkoutModal.classList.add("open");
+    });
+    document.getElementById("closeCheckoutModal").addEventListener("click", function () { checkoutModal.classList.remove("open"); });
+    checkoutModal.addEventListener("click", function (e) { if (e.target === checkoutModal) checkoutModal.classList.remove("open"); });
+
+    document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      cart = [];
+      saveCart();
+      checkoutModal.classList.remove("open");
+      e.target.reset();
+      showToast("Rahmat, " + name + "! Buyurtmangiz qabul qilindi.");
+    });
+
+    document.getElementById("newsletterForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      showToast("Obuna muvaffaqiyatli! Promokod: BOOKWORLD15");
+      document.getElementById("newsletterEmail").value = "";
+    });
+  </script>
+</body>
+</html>
